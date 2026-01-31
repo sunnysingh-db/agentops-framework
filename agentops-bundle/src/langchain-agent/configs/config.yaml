@@ -1,0 +1,46 @@
+DEV:    
+    MCP_SERVERS:
+        CUSTOM_MCP_SERVER_URLS : []
+        MANAGED_MCP_SERVER_URLS : ["https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/sunny_uc/demo","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f0621139e919fbaf81a89b584a3eee"]
+
+    RESOURCES :
+        LLM_ENDPOINT: "databricks-gpt-oss-120b"
+        LAKEBASE_INSTANCE : "aaa-jlieow-voting-app-ey4f7"
+        GENIE_SPACES : ['01f05e591d711e81bd981dae9784abbd','01f0621139e919fbaf81a89b584a3eee']
+
+    LOGGING:
+        CATALOG_NAME: "sunny_uc"
+        SCHEMA_NAME: "demo"
+        MODEL_NAME: "langchain_agent"
+        ENDPOINT_NAME: "langchain_agent"
+    
+    SECRETS:
+        DATABRICKS_HOST: "https://adb-984752964297111.11.azuredatabricks.net"
+        SCOPE_NAME: "my-secrets"
+        CLIENT_ID_KEY_NAME: "client_id"
+        CLIEND_SECRET_KEY_NAME: "client_secret"
+
+        
+PROD:
+    MCP_SERVERS:
+        CUSTOM_MCP_SERVER_URLS : []
+        MANAGED_MCP_SERVER_URLS : ["https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd",]
+
+    RESOURCES :
+        LLM_ENDPOINT: "databricks-gpt-oss-120b"
+        LAKEBASE_INSTANCE : "aaa-jlieow-voting-app-ey4f7"
+        GENIE_SPACES : ['01f05e591d711e81bd981dae9784abbd']
+
+    LOGGING:
+        CATALOG_NAME: "sunny_uc"
+        SCHEMA_NAME: "demo"
+        MODEL_NAME: "langchain_agent"
+        ENDPOINT_NAME: "langchain_agent"
+        
+    SECRETS:
+        DATABRICKS_HOST: "https://adb-984752964297111.11.azuredatabricks.net"
+        SCOPE_NAME: "my-secrets"
+        CLIENT_ID_KEY_NAME: "client_id"
+        CLIEND_SECRET_KEY_NAME: "client_secret"
+
+

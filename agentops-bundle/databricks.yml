@@ -1,0 +1,35 @@
+# Databricks Asset Bundle configuration, more info here: https://docs.databricks.com/en/dev-tools/bundles/settings.html
+bundle:
+  name: "agentops-bundle"
+
+include:
+  - resources/*.yml
+  - resources/*/*.yml
+
+permissions:
+  - level: CAN_RUN
+    service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd"
+
+targets:
+  # The 'dev' target, for development purposes. This target is the default.
+  dev:
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-984752964297111.11.azuredatabricks.net
+    run_as:
+      # This runs as sunny.singh@databricks.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd"
+
+  # The 'prod' target, used for production deployment.
+  prod:
+    mode: production
+    workspace:
+      host: https://adb-984752964297111.11.azuredatabricks.net
+      # We always use /Users/sunny.singh@databricks.com for all resources to make sure we only have a single copy.
+      root_path: /Users/sunny.singh@databricks.com/.bundle/${bundle.name}/${bundle.target}
+    run_as:
+      # This runs as sunny.singh@databricks.com in production. We could also use a service principal here,
+      # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
+      user_name: sunny.singh@databricks.com
