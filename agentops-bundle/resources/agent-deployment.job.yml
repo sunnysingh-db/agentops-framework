@@ -11,13 +11,5 @@ resources:
       tasks:
         - task_key: agent-deploy
           notebook_task:
-            notebook_path: ../src/langchain-agent/agent.ipynb
-            
-      # email_notifications:
-      #   on_failure:
-      #     - sunny.singh@databricks.com
-      # trigger:
-      #   # Run this job every day, exactly one day from the last run; see https://docs.databricks.com/api/workspace/jobs/create#trigger
-      #   periodic:
-      #     interval: 1
-      #     unit: DAYS
+            notebook_path: ../src/langchain-agent/agent_builder.ipynb
+        

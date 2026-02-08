@@ -1,35 +1,70 @@
+# ============================================================================
+# LANGCHAIN AGENT DEPLOYMENT CONFIGURATION
+# ============================================================================
+# Environment-specific settings for deploying LangChain agents to Databricks.
+# Supports DEV and PROD environments with separate configurations.
+#
+# Configuration sections:
+# - MCP_SERVERS: Model Context Protocol server URLs for tool access
+# - RESOURCES: Databricks resources (LLM endpoints, Lakebase instances)
+# - LOGGING: Unity Catalog location and endpoint naming
+# - SECRETS: Databricks secrets for authentication
+# ============================================================================
+
+# Development Environment
 DEV:    
     MCP_SERVERS:
+        # Custom MCP servers (M2M auth) - external APIs, custom tools
         CUSTOM_MCP_SERVER_URLS : []
-        MANAGED_MCP_SERVER_URLS : ["https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/sunny_uc/demo","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f0621139e919fbaf81a89b584a3eee"]
+        
+        # Managed MCP servers (OBO auth) - Genie, Vector Search, UC Functions
+        # Format: https://<workspace>/api/2.0/mcp/{genie|functions|vector-search}/{id|catalog/schema}
+        MANAGED_MCP_SERVER_URLS : [
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai",
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd",
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/sunny_uc/demo",
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f0621139e919fbaf81a89b584a3eee",
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/vector-search/users/feihua_zhang"
+        ]
 
     RESOURCES :
+        # Model Serving endpoint name for LLM inference
         LLM_ENDPOINT: "databricks-gpt-oss-120b"
-        LAKEBASE_INSTANCE : "aaa-jlieow-voting-app-ey4f7"
-        GENIE_SPACES : ['01f05e591d711e81bd981dae9784abbd','01f0621139e919fbaf81a89b584a3eee']
+        
+        # Lakebase instance for conversation state persistence
+        LAKEBASE_INSTANCE : "agent-registry"
 
     LOGGING:
+        # Unity Catalog location: {CATALOG}.{SCHEMA}.{MODEL}
         CATALOG_NAME: "sunny_uc"
         SCHEMA_NAME: "demo"
         MODEL_NAME: "langchain_agent"
+        
+        # Model Serving endpoint name
         ENDPOINT_NAME: "langchain_agent"
     
     SECRETS:
+        # Databricks workspace URL
         DATABRICKS_HOST: "https://adb-984752964297111.11.azuredatabricks.net"
+        
+        # Secret scope and key names for service principal credentials (base64-encoded)
         SCOPE_NAME: "my-secrets"
         CLIENT_ID_KEY_NAME: "client_id"
         CLIEND_SECRET_KEY_NAME: "client_secret"
 
         
+# Production Environment
 PROD:
     MCP_SERVERS:
         CUSTOM_MCP_SERVER_URLS : []
-        MANAGED_MCP_SERVER_URLS : ["https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai","https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd",]
+        MANAGED_MCP_SERVER_URLS : [
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/functions/system/ai",
+            "https://adb-984752964297111.11.azuredatabricks.net/api/2.0/mcp/genie/01f05e591d711e81bd981dae9784abbd",
+        ]
 
     RESOURCES :
         LLM_ENDPOINT: "databricks-gpt-oss-120b"
         LAKEBASE_INSTANCE : "aaa-jlieow-voting-app-ey4f7"
-        GENIE_SPACES : ['01f05e591d711e81bd981dae9784abbd']
 
     LOGGING:
         CATALOG_NAME: "sunny_uc"
@@ -42,5 +77,3 @@ PROD:
         SCOPE_NAME: "my-secrets"
         CLIENT_ID_KEY_NAME: "client_id"
         CLIEND_SECRET_KEY_NAME: "client_secret"
-
-

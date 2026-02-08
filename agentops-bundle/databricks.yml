@@ -8,7 +8,7 @@ include:
 
 permissions:
   - level: CAN_RUN
-    service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd"
+    service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd" #TODO: Replace with your service principal
 
 targets:
   # The 'dev' target, for development purposes. This target is the default.
@@ -20,16 +20,16 @@ targets:
     run_as:
       # This runs as sunny.singh@databricks.com in production. We could also use a service principal here,
       # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
-      service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd"
+      user_name: sunny.singh@databricks.com #TODO: Replace with your email
 
   # The 'prod' target, used for production deployment.
   prod:
     mode: production
     workspace:
-      host: https://adb-984752964297111.11.azuredatabricks.net
-      # We always use /Users/sunny.singh@databricks.com for all resources to make sure we only have a single copy.
-      root_path: /Users/sunny.singh@databricks.com/.bundle/${bundle.name}/${bundle.target}
+      host: https://adb-984752964297111.11.azuredatabricks.net #TODO: Replace with your workspace URL
+      
+      root_path: /Users/sunny.singh@databricks.com/.bundle/${bundle.name}/${bundle.target} #TODO: Replace with your email id
     run_as:
-      # This runs as sunny.singh@databricks.com in production. We could also use a service principal here,
+      # This runs as service principal in production. We could also use a service principal here,
       # see https://docs.databricks.com/dev-tools/bundles/permissions.html.
-      user_name: sunny.singh@databricks.com
+      service_principal_name: "7b6c0d94-c1c9-4ebe-bcb6-0f87f1056efd" #TODO: Replace with your service_principal

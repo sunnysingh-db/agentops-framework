@@ -78,6 +78,7 @@ async def get_custom_mcp_tools(ws: WorkspaceClient, server_url: str):
 # Retrieve tool definitions from a managed MCP server
 def get_managed_mcp_tools(ws: WorkspaceClient, server_url: str):
     """Get tools from a managed MCP server"""
+
     mcp_client = DatabricksMCPClient(server_url=server_url, workspace_client=ws)
     return mcp_client.list_tools()
 
@@ -126,9 +127,11 @@ async def create_mcp_tools(
 
     if managed_server_urls:
         # Load managed MCP tools
-        for server_url in managed_server_urls:         
+        for server_url in managed_server_urls:  
+                   
             try:
                 mcp_tools = get_managed_mcp_tools(ws, server_url)
+
                 
                 for mcp_tool in mcp_tools:
                     
